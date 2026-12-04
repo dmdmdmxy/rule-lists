@@ -1,0 +1,39 @@
+name: 更新清单
+
+on:
+  schedule:
+    - cron: '17 19 * * 1' # 每周二 03:17（北京时间）
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [catalog.yaml, build.py]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-lists
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pyyaml==6.0.2
+      - run: git clone --depth 1 https://github.com/v2fly/domain-list-community.git "$RUNNER_TEMP/dlc"
+      - run: python3 build.py "$RUNNER_TEMP/dlc"
+      - name: 有变化才提交
+        run: |
+          git add lists
+          if git diff --cached --quiet; then
+            echo "清单没有变化"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "更新清单"
+          git push

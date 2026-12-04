@@ -1,0 +1,148 @@
+# 各服务清单的来源。build.py 按本文件生成 lists/<key>.list。
+#
+#   key     清单文件名（lists/<key>.list），只能是小写字母和数字；引用方按这个名字取文件，不要随意改名
+#   sources v2fly/domain-list-community 的 data 文件名
+#   exclude 来源里要跳过的 include（那些域名属于本目录里的另一个服务）
+#   rules   手写补充规则，写法为 类型,值
+services:
+
+  # 流媒体
+  - key: netflix
+    sources: [netflix]
+    rules:
+      - DOMAIN-KEYWORD,apiproxy-device-prod-nlb-
+      - DOMAIN-KEYWORD,apiproxy-website-nlb-prod-
+      - DOMAIN-KEYWORD,dualstack.apiproxy-
+      - DOMAIN-KEYWORD,dualstack.ichnaea-web-
+  - key: disney
+    sources: [disney]
+  - key: youtube
+    sources: [youtube]
+  - key: hbo
+    sources: [hbo]
+  - key: primevideo
+    sources: [primevideo]
+  - key: hulu
+    sources: [hulu]
+  - key: spotify
+    sources: [spotify]
+  - key: twitch
+    sources: [twitch]
+  - key: dazn
+    sources: [dazn]
+
+  # AI 工具
+  - key: openai
+    sources: [openai]
+    rules:
+      - DOMAIN-KEYWORD,chatgpt-async-webps-prod
+  - key: anthropic
+    sources: [anthropic]
+  - key: gemini
+    sources: [google-deepmind]
+  - key: copilot
+    sources: [github-copilot]
+    rules:
+      - DOMAIN-SUFFIX,copilot.microsoft.com
+      - DOMAIN-SUFFIX,copilot.cloud.microsoft
+      - DOMAIN,sydney.bing.com
+      - DOMAIN,edgeservices.bing.com
+  - key: perplexity
+    sources: [perplexity]
+  - key: poe
+    sources: [poe]
+  - key: deepseek
+    sources: [deepseek]
+  - key: notebooklm
+    rules:
+      - DOMAIN-SUFFIX,notebooklm.google.com
+      - DOMAIN-SUFFIX,notebooklm.google
+      - DOMAIN-SUFFIX,notebook.google.com
+      - DOMAIN-SUFFIX,notebook.google
+      - DOMAIN,notebooklm.googleapis.com
+      - DOMAIN,notebooklm-pa.googleapis.com
+      - DOMAIN-SUFFIX,labstailwind.pa.googleapis.com
+
+  # 社交媒体
+  - key: telegram
+    sources: [telegram]
+    rules:
+      - IP-CIDR,91.108.4.0/22
+      - IP-CIDR,91.108.8.0/21
+      - IP-CIDR,91.108.16.0/21
+      - IP-CIDR,91.108.56.0/22
+      - IP-CIDR,149.154.160.0/20
+      - IP-CIDR6,2001:67c:4e8::/48
+      - IP-CIDR6,2001:b28:f23d::/48
+      - IP-CIDR6,2001:b28:f23f::/48
+  - key: twitter
+    sources: [twitter]
+  - key: instagram
+    sources: [instagram, threads]
+  - key: facebook
+    sources: [facebook, messenger]
+  - key: tiktok
+    sources: [tiktok]
+
+  # 开发者工具
+  - key: github
+    sources: [github]
+    exclude: [github-copilot, npmjs]
+  - key: docker
+    sources: [docker]
+  - key: npm
+    sources: [npmjs]
+  - key: googledev
+    sources: [android, golang, firebase, flutter, dart]
+    rules:
+      - DOMAIN-SUFFIX,developers.google.com
+      - DOMAIN-SUFFIX,cloud.google.com
+      - DOMAIN-SUFFIX,googlesource.com
+      - DOMAIN-SUFFIX,chromium.org
+      - DOMAIN-SUFFIX,tensorflow.org
+
+  # 网络云盘
+  - key: googledrive
+    rules:
+      - DOMAIN-SUFFIX,drive.google.com
+      - DOMAIN-SUFFIX,docs.google.com
+      - DOMAIN-SUFFIX,sheets.google.com
+      - DOMAIN-SUFFIX,slides.google.com
+      - DOMAIN-SUFFIX,drive.usercontent.google.com
+      - DOMAIN-SUFFIX,googledrive.com
+  - key: onedrive
+    sources: [onedrive]
+  - key: pikpak
+    sources: [pikpak]
+  - key: dropbox
+    sources: [dropbox]
+  - key: mega
+    sources: [mega]
+
+  # 游戏加速
+  - key: steam
+    sources: [steam]
+  - key: epic
+    sources: [epicgames]
+    rules:
+      - DOMAIN-KEYWORD,epicgames-download
+  - key: playstation
+    sources: [playstation]
+  - key: xbox
+    sources: [xbox]
+  - key: nintendo
+    sources: [nintendo]
+
+  # 国际服务
+  - key: google
+    sources: [google]
+    exclude: [youtube, google-deepmind, android, golang, firebase, flutter, dart]
+  - key: microsoft
+    sources: [microsoft]
+    exclude: [github, onedrive, xbox]
+  - key: binance
+    sources: [binance]
+  - key: linkedin
+    sources: [linkedin]
+  - key: apple
+    sources: [apple]
