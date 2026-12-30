@@ -42,7 +42,7 @@ def check(rule_type, value):
     return False
 
 
-def read_source(data_dir, name, exclude, seen, dropped):
+def read_source(data_dir, name, exclude, seen, dropped, reviewed):
     """读一个来源文件，递归展开 include（exclude 里的跳过），返回 [(类型, 值)]。"""
     if name in seen:
         return []
@@ -59,9 +59,14 @@ def read_source(data_dir, name, exclude, seen, dropped):
         prefix, _, value = entry.rpartition(':')
         if prefix == 'include':
             if value not in exclude:
-                out += read_source(data_dir, value, exclude, seen, dropped)
+                out += read_source(data_dir, value, exclude, seen, dropped, reviewed)
             continue
         if attrs & SKIP_ATTRS:
+            continue
+        if entry.startswith('regexp:'):
+            if f'{name}: {entry}' not in reviewed:
+                raise SystemExit(f'发现未经核对的正则，停止发布：{name}: {entry!r}')
+            dropped.append(f'{name}: {entry}（已核对）')
             continue
         rule_type = PREFIXES.get(prefix or 'domain')
         value = value.lower()
@@ -91,9 +96,10 @@ def main():
             if not check(rule_type, value):
                 raise SystemExit(f'{key} 的手写规则不合法：{line}')
             rules.append((rule_type, value))
+        reviewed = set(svc.get('reviewed_regex', []))
         seen = set()
         for source in svc.get('sources', []):
-            rules += read_source(data_dir, source, set(svc.get('exclude', [])), seen, dropped)
+            rules += read_source(data_dir, source, set(svc.get('exclude', [])), seen, dropped, reviewed)
         rules = list(dict.fromkeys(rules))
         if not rules:
             raise SystemExit(f'{key} 没有任何规则')

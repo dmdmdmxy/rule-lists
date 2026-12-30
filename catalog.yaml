@@ -8,6 +8,11 @@ services:
 
   # 流媒体
   - key: netflix
+    reviewed_regex:
+      - 'netflix: regexp:(^|\.)apiproxy-device-prod-nlb-.+\.amazonaws\.com$'
+      - 'netflix: regexp:(^|\.)apiproxy-website-nlb-prod-.+\.amazonaws\.com$'
+      - 'netflix: regexp:(^|\.)dualstack\.apiproxy-.+\.amazonaws\.com$'
+      - 'netflix: regexp:(^|\.)dualstack\.ichnaea-web-.+\.amazonaws\.com$'
     sources: [netflix]
     rules:
       - DOMAIN-KEYWORD,apiproxy-device-prod-nlb-
@@ -15,6 +20,8 @@ services:
       - DOMAIN-KEYWORD,dualstack.apiproxy-
       - DOMAIN-KEYWORD,dualstack.ichnaea-web-
   - key: disney
+    reviewed_regex:
+      - 'hotstar: regexp:^hses[1-7]?\.akamaized\.net$'
     sources: [disney]
   - key: youtube
     sources: [youtube]
@@ -33,6 +40,8 @@ services:
 
   # AI 工具
   - key: openai
+    reviewed_regex:
+      - 'openai: regexp:^chatgpt-async-webps-prod-\S+-\d+\.webpubsub\.azure\.com$'
     sources: [openai]
     rules:
       - DOMAIN-KEYWORD,chatgpt-async-webps-prod
@@ -86,6 +95,30 @@ services:
 
   # 开发者工具
   - key: github
+    reviewed_regex:
+      - 'github: regexp:^productionresultssa\d+\.blob\.core\.windows\.net$'
+    # 保留原有 0–19，避免扩大到整个 Azure 存储域名。
+    rules:
+      - DOMAIN,productionresultssa0.blob.core.windows.net
+      - DOMAIN,productionresultssa1.blob.core.windows.net
+      - DOMAIN,productionresultssa2.blob.core.windows.net
+      - DOMAIN,productionresultssa3.blob.core.windows.net
+      - DOMAIN,productionresultssa4.blob.core.windows.net
+      - DOMAIN,productionresultssa5.blob.core.windows.net
+      - DOMAIN,productionresultssa6.blob.core.windows.net
+      - DOMAIN,productionresultssa7.blob.core.windows.net
+      - DOMAIN,productionresultssa8.blob.core.windows.net
+      - DOMAIN,productionresultssa9.blob.core.windows.net
+      - DOMAIN,productionresultssa10.blob.core.windows.net
+      - DOMAIN,productionresultssa11.blob.core.windows.net
+      - DOMAIN,productionresultssa12.blob.core.windows.net
+      - DOMAIN,productionresultssa13.blob.core.windows.net
+      - DOMAIN,productionresultssa14.blob.core.windows.net
+      - DOMAIN,productionresultssa15.blob.core.windows.net
+      - DOMAIN,productionresultssa16.blob.core.windows.net
+      - DOMAIN,productionresultssa17.blob.core.windows.net
+      - DOMAIN,productionresultssa18.blob.core.windows.net
+      - DOMAIN,productionresultssa19.blob.core.windows.net
     sources: [github]
     exclude: [github-copilot, npmjs]
   - key: docker
@@ -123,6 +156,8 @@ services:
   - key: steam
     sources: [steam]
   - key: epic
+    reviewed_regex:
+      - 'epicgames: regexp:^epicgames-download\d\.akamaized\.net$'
     sources: [epicgames]
     rules:
       - DOMAIN-KEYWORD,epicgames-download
